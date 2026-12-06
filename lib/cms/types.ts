@@ -19,7 +19,6 @@ export type RenderableSectionId =
   | "process"
   | "experience"
   | "skills"
-  | "cta"
   | "contact";
 
 /** One entry in the section visibility / ordering editor. */

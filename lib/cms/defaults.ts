@@ -250,8 +250,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     { id: "process", label: "How I Build", visible: true, order: 7, dividerAfter: true },
     { id: "experience", label: "Experience", visible: true, order: 8, dividerAfter: true },
     { id: "skills", label: "Skills", visible: true, order: 9, dividerAfter: true },
-    { id: "cta", label: "Call to Action", visible: true, order: 10, dividerAfter: true },
-    { id: "contact", label: "Contact", visible: true, order: 11, dividerAfter: false },
+    { id: "contact", label: "Contact", visible: true, order: 10, dividerAfter: false },
   ],
 };
 

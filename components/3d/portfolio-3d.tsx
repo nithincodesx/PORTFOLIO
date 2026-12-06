@@ -1365,47 +1365,17 @@ export function EditorialPortfolio({ galleryImages = [] }: { galleryImages?: Gal
           )}
           {section.id === "skills" && section.dividerAfter && <div className="divider" />}
 
-          {/* ── CTA (v2.0) ─────────────────────────────────────────────── */}
-          {section.id === "cta" && (
-            <>
-              <CtaSection email={contact.email} resumeUrl={contact.resumeUrl} />
-            </>
-          )}
-          {section.id === "cta" && section.dividerAfter && <div className="divider" />}
-
           {/* ── Contact ──────────────────────────────────────────────── */}
           {section.id === "contact" && (
             <>
-      <section id="contact" className="contact-section ed-container">
-        <AmbientScan className="contact-scan" />
-        <p className="section-label scroll-fade" style={{ marginBottom: "2rem" }}>{contact.label}</p>
-
-        <h2 className="contact-headline scroll-fade delay-1">
-          {contact.headline.map((line, i) => (
-            <span key={i} className="contact-line" style={{ "--line-delay": `${i * 110}ms` } as CSSProperties}>
-              {i === contact.headline.length - 1 ? <em>{line}</em> : line}
-            </span>
-          ))}
-        </h2>
-
-        <a href={`mailto:${contact.email}`} className="contact-email scroll-fade delay-2">
-          {contact.email}
-        </a>
-
-        <div className="contact-actions scroll-fade delay-3">
-          <MagneticButton href={`mailto:${contact.email}`} className="btn-solid">{contact.messageLabel}</MagneticButton>
-          <MagneticButton href={contact.resumeUrl} target="_blank" rel="noreferrer" className="btn-ghost">{contact.cvLabel}</MagneticButton>
-        </div>
-
-        <div className="social-row scroll-fade delay-4">
-          {socials.items.map((s) => (
-            <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="social-link">
-              {s.label}
-              <span className="material-symbols-outlined" style={{ fontSize: "0.9rem" }}>arrow_outward</span>
-            </a>
-          ))}
-        </div>
-      </section>
+              <CtaSection
+                email={contact.email}
+                resumeUrl={contact.resumeUrl}
+                socials={socials.items}
+                label={contact.label}
+                messageLabel={contact.messageLabel}
+                cvLabel={contact.cvLabel}
+              />
             </>
           )}
           {section.id === "contact" && section.dividerAfter && <div className="divider" />}

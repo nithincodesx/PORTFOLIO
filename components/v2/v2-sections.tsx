@@ -79,6 +79,11 @@ const V2_CSS = `
   .cta-headline em { font-style: italic; color: var(--amber); }
   .cta-sub { color: var(--muted); font-size: 1.05rem; line-height: 1.7; max-width: 52ch; margin-bottom: 2.5rem; position: relative; z-index: 1; }
   .cta-actions { display: flex; gap: 1rem; flex-wrap: wrap; position: relative; z-index: 1; }
+  .cta-email { display: inline-block; font-family: 'Syne', sans-serif; font-weight: 700; font-size: clamp(1.15rem, 2.6vw, 1.9rem); letter-spacing: -0.01em; color: var(--white); text-decoration: none; border-bottom: 1px solid rgba(245,166,35,0.45); padding-bottom: 0.35rem; margin-bottom: 2.5rem; position: relative; z-index: 1; transition: color 0.3s ease, border-color 0.3s ease; }
+  .cta-email:hover { color: var(--amber); border-color: var(--amber); }
+  .cta-socials { display: flex; gap: 2rem; flex-wrap: wrap; border-top: 1px solid var(--border); padding-top: 2rem; margin-top: 3.5rem; position: relative; z-index: 1; }
+  .cta-social-link { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--muted); text-decoration: none; font-size: 0.92rem; transition: color 0.3s ease, transform 0.3s ease; }
+  .cta-social-link:hover { color: var(--white); transform: translateY(-2px); }
 
   /* Rich footer */
   .rich-footer { border-top: 1px solid var(--border); padding: 4rem 4rem 2rem; position: relative; }
@@ -295,14 +300,28 @@ export function ProcessSection() {
   );
 }
 
-/* ── CTA — before contact ────────────────────────────────────────────────── */
-export function CtaSection({ email, resumeUrl }: { email: string; resumeUrl: string }) {
+/* ── CTA / Contact (v2.0 — replaces the old contact section) ─────────────── */
+export function CtaSection({
+  email,
+  resumeUrl,
+  socials = [],
+  label = "— Let's Talk",
+  messageLabel = "Send a Message →",
+  cvLabel = "Download CV ↓",
+}: {
+  email: string;
+  resumeUrl: string;
+  socials?: SocialItem[];
+  label?: string;
+  messageLabel?: string;
+  cvLabel?: string;
+}) {
   return (
-    <section id="cta" className="v2-section ed-container cta-section">
+    <section id="contact" className="v2-section ed-container cta-section">
       <V2Styles />
       <ParallaxWord text="Build" top="2rem" speed={110} />
       <motion.p className="v2-label" variants={reveal} initial="hidden" whileInView="in" viewport={{ once: true, margin: "-60px" }} style={{ marginBottom: "1.5rem" }}>
-        — Next Step
+        {label}
       </motion.p>
       <motion.h2 className="cta-headline" variants={reveal} custom={1} initial="hidden" whileInView="in" viewport={{ once: true, margin: "-60px" }}>
         Have an idea?<br />Let&apos;s build it <em>intelligent.</em>
@@ -311,14 +330,27 @@ export function CtaSection({ email, resumeUrl }: { email: string; resumeUrl: str
         I&apos;m a final-year engineering student building production AI products — agents, RAG systems,
         and voice interfaces. Grab my CV, or just say hello.
       </motion.p>
-      <motion.div className="cta-actions" variants={reveal} custom={3} initial="hidden" whileInView="in" viewport={{ once: true, margin: "-60px" }}>
-        <MagneticButton href={resumeUrl} target="_blank" rel="noreferrer" className="btn-solid">
-          Download CV ↓
+      <motion.a href={`mailto:${email}`} className="cta-email" variants={reveal} custom={3} initial="hidden" whileInView="in" viewport={{ once: true, margin: "-60px" }}>
+        {email}
+      </motion.a>
+      <motion.div className="cta-actions" variants={reveal} custom={4} initial="hidden" whileInView="in" viewport={{ once: true, margin: "-60px" }}>
+        <MagneticButton href={`mailto:${email}`} className="btn-solid">
+          {messageLabel}
         </MagneticButton>
-        <MagneticButton href={`mailto:${email}`} className="btn-ghost">
-          {email}
+        <MagneticButton href={resumeUrl} target="_blank" rel="noreferrer" className="btn-ghost">
+          {cvLabel}
         </MagneticButton>
       </motion.div>
+      {socials.length > 0 && (
+        <motion.div className="cta-socials" variants={reveal} custom={5} initial="hidden" whileInView="in" viewport={{ once: true, margin: "-60px" }}>
+          {socials.map((s) => (
+            <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className="cta-social-link">
+              {s.label}
+              <span className="material-symbols-outlined" style={{ fontSize: "0.9rem" }}>arrow_outward</span>
+            </a>
+          ))}
+        </motion.div>
+      )}
     </section>
   );
 }
