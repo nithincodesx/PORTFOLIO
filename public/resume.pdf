@@ -15,11 +15,11 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>
 endobj
 6 0 obj
-<< /Length 5267 >>
+<< /Length 4804 >>
 stream
 BT /F2 24 Tf 0.1 0.1 0.1 rg 1 0 0 1 48 770 Tm (Nithinkrishna T D) Tj ET
 BT /F2 11.5 Tf 0.54 0.36 0.0 rg 1 0 0 1 48 750 Tm (AI Full Stack Developer / AI Engineer Intern) Tj ET
-BT /F1 9.3 Tf 0.27 0.27 0.27 rg 1 0 0 1 48 733 Tm (Washington DC, US \267 Remote  |  codesnithin@gmail.com  |  github.com/nithincodesx  |  nithincodesx.vercel.app) Tj ET
+BT /F1 8.6 Tf 0.27 0.27 0.27 rg 1 0 0 1 48 733 Tm (Kerala, India \267 Washington DC, US \267 Remote  |  codesnithin@gmail.com  |  github.com/nithincodesx  |  nithincodesx.vercel.app) Tj ET
 0.96 0.65 0.14 rg 48 721 499 2.5 re f
 BT /F2 10.5 Tf 0.54 0.36 0.0 rg 1.4 Tc 1 0 0 1 48 695 Tm (SUMMARY) Tj ET
 0.9 0.88 0.84 rg 48 689 499 0.7 re f
@@ -46,28 +46,24 @@ BT /F2 10.6 Tf 0.1 0.1 0.1 rg 1 0 0 1 48 414.0 Tm (Verified Hybrid RAG) Tj ET
 BT /F1 8.8 Tf 0.47 0.47 0.47 rg 1 0 0 1 399.5472 414.0 Tm (RAG \267 BM25 + Vector \267 ChromaDB) Tj ET
 BT /F1 10.2 Tf 0.2 0.2 0.2 rg 1 0 0 1 48 399.5 Tm (Hybrid BM25 + dense-vector retrieval with an independent verification agent that checks every) Tj ET
 BT /F1 10.2 Tf 0.2 0.2 0.2 rg 1 0 0 1 48 385.0 Tm (generated claim against its sources \226 reducing hallucinations by 94%, backed by 102 tests.) Tj ET
-BT /F2 10.6 Tf 0.1 0.1 0.1 rg 1 0 0 1 48 364.5 Tm (AI-Powered Chatbot) Tj ET
-BT /F1 8.8 Tf 0.47 0.47 0.47 rg 1 0 0 1 445.2632 364.5 Tm (FastAPI \267 SQLite \267 NLP) Tj ET
-BT /F1 10.2 Tf 0.2 0.2 0.2 rg 1 0 0 1 48 350.0 Tm (Customer-support / FAQ chatbot that runs fully offline: a TF-IDF intent engine built from scratch \(14) Tj ET
-BT /F1 10.2 Tf 0.2 0.2 0.2 rg 1 0 0 1 48 335.5 Tm (intents\), session context and follow-up handling, interaction logging, and a web chat UI.) Tj ET
-BT /F2 10.6 Tf 0.1 0.1 0.1 rg 1 0 0 1 48 315.0 Tm (API Performance Monitor) Tj ET
-BT /F1 8.8 Tf 0.47 0.47 0.47 rg 1 0 0 1 388.04560000000004 315.0 Tm (Python \267 SQLite \267 Prometheus metrics) Tj ET
-BT /F1 10.2 Tf 0.2 0.2 0.2 rg 1 0 0 1 48 300.5 Tm (Tracks API response times, errors, and uptime on a schedule, with per-target stats \(avg / p95, error) Tj ET
-BT /F1 10.2 Tf 0.2 0.2 0.2 rg 1 0 0 1 48 286.0 Tm (rate\), plain-language insights and anomaly notes, and Prometheus-format metrics for dashboards.) Tj ET
-BT /F2 10.5 Tf 0.54 0.36 0.0 rg 1.4 Tc 1 0 0 1 48 263.5 Tm (SKILLS \226 FROM PROJECT WORK) Tj ET
-0.9 0.88 0.84 rg 48 257.5 499 0.7 re f
-BT /F1 10.2 Tf 0.2 0.2 0.2 rg 1 0 0 1 48 237.5 Tm (AI & LLM: LLM applications, RAG & retrieval, multi-agent systems, prompt engineering, faster-whisper) Tj ET
-BT /F1 10.2 Tf 0.2 0.2 0.2 rg 1 0 0 1 48 223.0 Tm (STT, edge-tts & Piper TTS) Tj ET
-BT /F1 10.2 Tf 0.2 0.2 0.2 rg 1 0 0 1 48 206.5 Tm (Web & Backend: Python, Next.js & React, TypeScript, FastAPI, Supabase) Tj ET
-BT /F1 10.2 Tf 0.2 0.2 0.2 rg 1 0 0 1 48 190.0 Tm (Tools & Workflow: Git & GitHub, MCP \(Model Context Protocol\), Vercel) Tj ET
-BT /F2 10.5 Tf 0.54 0.36 0.0 rg 1.4 Tc 1 0 0 1 48 167.5 Tm (EDUCATION) Tj ET
-0.9 0.88 0.84 rg 48 161.5 499 0.7 re f
-BT /F1 10.2 Tf 0.2 0.2 0.2 rg 1 0 0 1 48 141.5 Tm (Final-year engineering student) Tj ET
-BT /F1 9 Tf 0.47 0.47 0.47 rg 1 0 0 1 48 125.0 Tm (References and full project demos available via GitHub and portfolio links above.) Tj ET
+BT /F2 10.6 Tf 0.1 0.1 0.1 rg 1 0 0 1 48 364.5 Tm (API Performance Monitor) Tj ET
+BT /F1 8.8 Tf 0.47 0.47 0.47 rg 1 0 0 1 388.04560000000004 364.5 Tm (Python \267 SQLite \267 Prometheus metrics) Tj ET
+BT /F1 10.2 Tf 0.2 0.2 0.2 rg 1 0 0 1 48 350.0 Tm (Tracks API response times, errors, and uptime on a schedule, with per-target stats \(avg / p95, error) Tj ET
+BT /F1 10.2 Tf 0.2 0.2 0.2 rg 1 0 0 1 48 335.5 Tm (rate\), plain-language insights and anomaly notes, and Prometheus-format metrics for dashboards.) Tj ET
+BT /F2 10.5 Tf 0.54 0.36 0.0 rg 1.4 Tc 1 0 0 1 48 313.0 Tm (SKILLS \226 FROM PROJECT WORK) Tj ET
+0.9 0.88 0.84 rg 48 307.0 499 0.7 re f
+BT /F1 10.2 Tf 0.2 0.2 0.2 rg 1 0 0 1 48 287.0 Tm (AI & LLM: LLM applications, RAG & retrieval, multi-agent systems, prompt engineering, faster-whisper) Tj ET
+BT /F1 10.2 Tf 0.2 0.2 0.2 rg 1 0 0 1 48 272.5 Tm (STT, edge-tts & Piper TTS) Tj ET
+BT /F1 10.2 Tf 0.2 0.2 0.2 rg 1 0 0 1 48 256.0 Tm (Web & Backend: Python, Next.js & React, TypeScript, FastAPI, Supabase) Tj ET
+BT /F1 10.2 Tf 0.2 0.2 0.2 rg 1 0 0 1 48 239.5 Tm (Tools & Workflow: Git & GitHub, MCP \(Model Context Protocol\), Vercel) Tj ET
+BT /F2 10.5 Tf 0.54 0.36 0.0 rg 1.4 Tc 1 0 0 1 48 217.0 Tm (EDUCATION) Tj ET
+0.9 0.88 0.84 rg 48 211.0 499 0.7 re f
+BT /F1 10.2 Tf 0.2 0.2 0.2 rg 1 0 0 1 48 191.0 Tm (Final-year engineering student) Tj ET
+BT /F1 9 Tf 0.47 0.47 0.47 rg 1 0 0 1 48 174.5 Tm (References and full project demos available via GitHub and portfolio links above.) Tj ET
 endstream
 endobj
 7 0 obj
-<< /Type /Metadata /Subtype /XML /Length 3648 >>
+<< /Type /Metadata /Subtype /XML /Length 3478 >>
 stream
 <?xpacket begin="" id="W5M0MpCehiHzreSzNTczkc9d"?>
 <x:xmpmeta xmlns:x="adobe:ns:meta/">
@@ -75,8 +71,8 @@ stream
   <rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/">
    <dc:title><rdf:Alt><rdf:li xml:lang="x-default">Nithinkrishna T D - CV - AI Full Stack Developer / AI Engineer Intern</rdf:li></rdf:Alt></dc:title>
    <dc:creator><rdf:Seq><rdf:li>Nithinkrishna T D</rdf:li></rdf:Seq></dc:creator>
-   <dc:description><rdf:Alt><rdf:li xml:lang="x-default">Final-year engineering student building AI applications with LLM APIs, RAG pipelines, and multi-agent workflows, shipping them as real deployed products. AgentStack: live directory of MCP servers and Agent Skills, 423 tools indexed, 22 verified listings, 57/100 average trust score, Stack Builder, Skill Converter and Security Checker, live at agent-stack-orpin.vercel.app (v3.0.1). Coraxis: multi-agent web research system with Researcher, Searcher, Analyst and Writer agents producing cited reports. Theia: open-source voice assistant for Windows using faster-whisper speech-to-text, an LLM brain, and edge-tts / Piper speech. Verified Hybrid RAG: hybrid BM25 plus dense-vector retrieval with an independent claim verification agent, reducing hallucinations by 94 percent, backed by 102 tests. AI-Powered Chatbot: offline FastAPI and SQLite customer-support chatbot with a TF-IDF intent engine covering 14 intents, session context and interaction logging. API Performance Monitor: Python service tracking API response times, errors and uptime with per-target statistics, insights and Prometheus-format metrics. Skills: LLM applications, RAG and retrieval, multi-agent systems, prompt engineering, faster-whisper STT, edge-tts and Piper TTS, Python, Next.js and React, TypeScript, FastAPI, Supabase, Git and GitHub, MCP (Model Context Protocol), Vercel. Education: final-year engineering student. Location: Washington DC, US, remote. Contact: codesnithin@gmail.com. GitHub: github.com/nithincodesx. Portfolio: nithincodesx.vercel.app. Seeking a short 1-2 month remote AI engineering internship with real project work.</rdf:li></rdf:Alt></dc:description>
-   <dc:subject><rdf:Bag><rdf:li>AI Engineer</rdf:li><rdf:li>LLM Applications</rdf:li><rdf:li>RAG</rdf:li><rdf:li>Multi-Agent Systems</rdf:li><rdf:li>MCP</rdf:li><rdf:li>Python</rdf:li><rdf:li>Next.js</rdf:li><rdf:li>FastAPI</rdf:li><rdf:li>Voice AI</rdf:li><rdf:li>AgentStack</rdf:li><rdf:li>Coraxis</rdf:li><rdf:li>Theia</rdf:li><rdf:li>Verified Hybrid RAG</rdf:li><rdf:li>AI-Powered Chatbot</rdf:li><rdf:li>API Performance Monitor</rdf:li><rdf:li>CrewAI</rdf:li><rdf:li>ChromaDB</rdf:li><rdf:li>Supabase</rdf:li><rdf:li>TypeScript</rdf:li><rdf:li>React</rdf:li><rdf:li>Edge-TTS</rdf:li><rdf:li>Piper TTS</rdf:li><rdf:li>Faster-Whisper</rdf:li><rdf:li>Prompt Engineering</rdf:li><rdf:li>Trust Scoring</rdf:li><rdf:li>Skill Security Checker</rdf:li><rdf:li>Claim Verification</rdf:li><rdf:li>Hybrid Retrieval</rdf:li><rdf:li>BM25</rdf:li></rdf:Bag></dc:subject>
+   <dc:description><rdf:Alt><rdf:li xml:lang="x-default">Final-year engineering student building AI applications with LLM APIs, RAG pipelines, and multi-agent workflows, shipping them as real deployed products. AgentStack: live directory of MCP servers and Agent Skills, 423 tools indexed, 22 verified listings, 57/100 average trust score, Stack Builder, Skill Converter and Security Checker, live at agent-stack-orpin.vercel.app (v3.0.1). Coraxis: multi-agent web research system with Researcher, Searcher, Analyst and Writer agents producing cited reports. Theia: open-source voice assistant for Windows using faster-whisper speech-to-text, an LLM brain, and edge-tts / Piper speech. Verified Hybrid RAG: hybrid BM25 plus dense-vector retrieval with an independent claim verification agent, reducing hallucinations by 94 percent, backed by 102 tests. API Performance Monitor: Python service tracking API response times, errors and uptime with per-target statistics, insights and Prometheus-format metrics. Skills: LLM applications, RAG and retrieval, multi-agent systems, prompt engineering, faster-whisper STT, edge-tts and Piper TTS, Python, Next.js and React, TypeScript, FastAPI, Supabase, Git and GitHub, MCP (Model Context Protocol), Vercel. Education: final-year engineering student. Location: Kerala, India (currently), Washington DC, US, remote. Contact: codesnithin@gmail.com. GitHub: github.com/nithincodesx. Portfolio: nithincodesx.vercel.app. Seeking a short 1-2 month remote AI engineering internship with real project work.</rdf:li></rdf:Alt></dc:description>
+   <dc:subject><rdf:Bag><rdf:li>AI Engineer</rdf:li><rdf:li>LLM Applications</rdf:li><rdf:li>RAG</rdf:li><rdf:li>Multi-Agent Systems</rdf:li><rdf:li>MCP</rdf:li><rdf:li>Python</rdf:li><rdf:li>Next.js</rdf:li><rdf:li>FastAPI</rdf:li><rdf:li>Voice AI</rdf:li><rdf:li>AgentStack</rdf:li><rdf:li>Coraxis</rdf:li><rdf:li>Theia</rdf:li><rdf:li>Verified Hybrid RAG</rdf:li><rdf:li>API Performance Monitor</rdf:li><rdf:li>CrewAI</rdf:li><rdf:li>ChromaDB</rdf:li><rdf:li>Supabase</rdf:li><rdf:li>TypeScript</rdf:li><rdf:li>React</rdf:li><rdf:li>Edge-TTS</rdf:li><rdf:li>Piper TTS</rdf:li><rdf:li>Faster-Whisper</rdf:li><rdf:li>Prompt Engineering</rdf:li><rdf:li>Trust Scoring</rdf:li><rdf:li>Skill Security Checker</rdf:li><rdf:li>Claim Verification</rdf:li><rdf:li>Hybrid Retrieval</rdf:li><rdf:li>BM25</rdf:li></rdf:Bag></dc:subject>
   </rdf:Description>
   <rdf:Description rdf:about="" xmlns:pdf="http://ns.adobe.com/pdf/1.3/">
    <pdf:Keywords>AI Engineer Intern, LLM Applications, RAG, Multi-Agent Systems, MCP, Agent Skills, Python, Next.js, TypeScript, FastAPI, Supabase, Faster-Whisper, Voice AI, Prompt Engineering, Vercel, GitHub</pdf:Keywords>
@@ -91,7 +87,7 @@ stream
 endstream
 endobj
 8 0 obj
-<< /Title (Nithinkrishna T D - CV - AI Full Stack Developer / AI Engineer Intern) /Author (Nithinkrishna T D) /Creator (Nithin Portfolio CV generator) /Producer (Nithin Portfolio CV generator) /Subject (Curriculum vitae of Nithinkrishna T D, final-year engineering student: AI applications with LLM APIs, RAG pipelines and multi-agent workflows. Projects: AgentStack, Coraxis, Theia, Verified Hybrid RAG, AI-Powered Chatbot, API Performance Monitor.) /Keywords (AI Engineer Intern, LLM Applications, RAG, Retrieval, Multi-Agent Systems, MCP, Model Context Protocol, Agent Skills, AgentStack, Coraxis, Theia, Verified Hybrid RAG, Python, Next.js, React, TypeScript, FastAPI, Supabase, Faster-Whisper, Voice AI, Prompt Engineering, Vercel, Git, GitHub, ChromaDB, CrewAI, Edge-TTS, Piper) >>
+<< /Title (Nithinkrishna T D - CV - AI Full Stack Developer / AI Engineer Intern) /Author (Nithinkrishna T D) /Creator (Nithin Portfolio CV generator) /Producer (Nithin Portfolio CV generator) /Subject (Curriculum vitae of Nithinkrishna T D, final-year engineering student: AI applications with LLM APIs, RAG pipelines and multi-agent workflows. Projects: AgentStack, Coraxis, Theia, Verified Hybrid RAG, API Performance Monitor.) /Keywords (AI Engineer Intern, LLM Applications, RAG, Retrieval, Multi-Agent Systems, MCP, Model Context Protocol, Agent Skills, AgentStack, Coraxis, Theia, Verified Hybrid RAG, Python, Next.js, React, TypeScript, FastAPI, Supabase, Faster-Whisper, Voice AI, Prompt Engineering, Vercel, Git, GitHub, ChromaDB, CrewAI, Edge-TTS, Piper) >>
 endobj
 xref
 0 9
@@ -102,10 +98,10 @@ xref
 0000000267 00000 n 
 0000000364 00000 n 
 0000000466 00000 n 
-0000005785 00000 n 
-0000009515 00000 n 
+0000005322 00000 n 
+0000008882 00000 n 
 trailer
 << /Size 9 /Root 1 0 R /Info 8 0 R >>
 startxref
-10319
+9666
 %%EOF

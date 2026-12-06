@@ -161,7 +161,7 @@ function CountUp({ value, suffix = "" }: { value: number; suffix?: string }) {
 }
 
 const STATS: { value: number; suffix?: string; label: string }[] = [
-  { value: 9, label: "Projects shipped" },
+  { value: 8, label: "Projects shipped" },
   { value: 423, label: "Tools indexed — AgentStack" },
   { value: 102, label: "Tests passing — Verified RAG" },
   { value: 7, label: "AI agents built across projects" },
@@ -366,6 +366,7 @@ export function RichFooter({
         <div className="footer-col">
           <p className="footer-col-title">Contact</p>
           <a href={`mailto:${email}`} className="footer-link">{email}</a>
+          <span className="footer-link">Kerala, India · Washington DC, US</span>
           <a href={resumeUrl} target="_blank" rel="noreferrer" className="footer-link">Download CV ↓</a>
           <a href="#home" className="back-to-top" style={{ marginTop: "0.75rem" }}>Back to top ↑</a>
         </div>
