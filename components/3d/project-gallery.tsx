@@ -8,11 +8,14 @@ export type GalleryImage = { src: string; alt: string };
 function Card({ i, total, image, progress, active }: { i: number; total: number; image: GalleryImage; progress: MotionValue<number>; active: number }) {
   const targetScale = 1 - (total - 1 - i) * 0.05;
   const scale = useTransform(progress, [i / total, 1], [1, targetScale]);
+  /* v2.0 — true 3D perspective: cards tilt back and sink in Z as they stack. */
+  const rotateX = useTransform(progress, [i / total, 1], [0, -7 - (total - 1 - i) * 1.5]);
+  const translateZ = useTransform(progress, [i / total, 1], [0, -(total - 1 - i) * 34]);
   const [ratio, setRatio] = useState<string | null>(null);
   const isActive = i === active;
   return (
-    <div className="pg-slot">
-      <motion.div className={isActive ? "pg-card is-active" : "pg-card"} style={{ scale, top: `calc(-5vh + ${i * 25}px)`, aspectRatio: ratio ?? undefined }}>
+    <div className="pg-slot" style={{ perspective: 1200 }}>
+      <motion.div className={isActive ? "pg-card is-active" : "pg-card"} style={{ scale, rotateX, z: translateZ, transformStyle: "preserve-3d", top: `calc(-5vh + ${i * 25}px)`, aspectRatio: ratio ?? undefined }}>
         <div className="pg-sheen" aria-hidden="true" />
         <div className="pg-imgwrap">
           <img src={image.src} alt={image.alt} loading={i === 0 ? "eager" : "lazy"} draggable={false}

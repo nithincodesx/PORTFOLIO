@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
+import dynamic from "next/dynamic";
 import {
   motion,
   useMotionValue,
@@ -16,6 +17,20 @@ import { AmbientScan } from "@/components/motion/ambient-scan";
 import { MagneticButton } from "@/components/motion/magnetic-button";
 import { ProjectDetail } from "@/components/motion/project-detail";
 import { WordsPreloader } from "@/components/spaceui/words-preloader";
+import { SkillsHStrip } from "@/components/motion/skills-h-strip";
+import {
+  CtaSection,
+  FeaturedSpotlight,
+  ProcessSection,
+  RichFooter,
+  StatsBar,
+} from "@/components/v2/v2-sections";
+
+/* WebGL hero layer — lazy, client-only, never blocks first paint. */
+const HeroWebGL = dynamic(
+  () => import("@/components/3d/hero-webgl").then((m) => m.HeroWebGL),
+  { ssr: false }
+);
 import type { RenderableSectionId } from "@/lib/cms/types";
 
 /* ─────────────────────────────────────────────────────────────────────────────
@@ -414,6 +429,8 @@ export function EditorialPortfolio({ galleryImages = [] }: { galleryImages?: Gal
            pointer-events: none;
          }
          @keyframes hero-orbit { to { transform: rotate(360deg); } }
+        .hero-webgl { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+        .hero-webgl canvas { display: block; width: 100%; height: 100%; }
         .matrix-rain {
           position: absolute;
           inset: 0;
@@ -513,11 +530,13 @@ export function EditorialPortfolio({ galleryImages = [] }: { galleryImages?: Gal
         /* Scroll fade */
          .scroll-fade {
            opacity: 0;
+           filter: blur(6px);
            transform: translateY(36px);
            clip-path: inset(0 0 18px 0);
-           transition: opacity 0.9s var(--ease-expo), transform 0.9s var(--ease-expo), clip-path 0.9s var(--ease-expo);
+           transition: opacity 0.9s var(--ease-expo), transform 0.9s var(--ease-expo), clip-path 0.9s var(--ease-expo), filter 0.9s var(--ease-expo);
          }
-         .scroll-fade.visible { opacity: 1; transform: translateY(0); clip-path: inset(0 0 0 0); }
+         .scroll-fade.visible { opacity: 1; filter: blur(0); transform: translateY(0); clip-path: inset(0 0 0 0); }
+         @media (min-width: 901px) { .skills-hstrip ~ .skills-fallback { display: none; } }
          .project-item.scroll-fade { transition-delay: 0ms; }
          .delay-1 { transition-delay: 100ms; }
         .delay-2 { transition-delay: 200ms; }
@@ -1078,7 +1097,8 @@ export function EditorialPortfolio({ galleryImages = [] }: { galleryImages?: Gal
         className="hero ed-container"
         style={{ scale: heroScale, rotateX: heroRotX, opacity: heroOpacity, transformPerspective: 1100 }}
       >
-        <motion.div className="hero-signal" aria-hidden="true" style={{ x: layerFgX, y: layerFgY }}>Live signal / portfolio 01</motion.div>
+        <HeroWebGL />
+        <motion.div className="hero-signal" aria-hidden="true" style={{ x: layerFgX, y: layerFgY }}>Live signal / portfolio v2.0</motion.div>
         <AmbientScan className="hero-scan" />
         <motion.div className="matrix-rain" aria-hidden="true" style={{ x: layerBgX, y: layerBgY }}>
           {MATRIX_COLUMNS.map((column, index) => (
@@ -1130,6 +1150,9 @@ export function EditorialPortfolio({ galleryImages = [] }: { galleryImages?: Gal
           </div>
         </motion.div>
       </motion.section>
+      <div className="ed-container" style={{ paddingBottom: "4.5rem" }}>
+        <StatsBar />
+      </div>
             </>
           )}
           {section.id === "hero" && section.dividerAfter && <div className="divider" />}
@@ -1232,6 +1255,14 @@ export function EditorialPortfolio({ galleryImages = [] }: { galleryImages?: Gal
           )}
           {section.id === "work" && section.dividerAfter && <div className="divider" />}
 
+          {/* ── Featured Project spotlight (v2.0) ──────────────────────── */}
+          {section.id === "spotlight" && (
+            <>
+              <FeaturedSpotlight image={galleryImages[0]} />
+            </>
+          )}
+          {section.id === "spotlight" && section.dividerAfter && <div className="divider" />}
+
           {/* ── Project Gallery (sticky image stack) ─────────────────────── */}
           {section.id === "gallery" && gallery.enabled && (
             <>
@@ -1265,6 +1296,14 @@ export function EditorialPortfolio({ galleryImages = [] }: { galleryImages?: Gal
             </>
           )}
           {section.id === "services" && section.dividerAfter && <div className="divider" />}
+
+          {/* ── How I Build — pinned process (v2.0) ────────────────────── */}
+          {section.id === "process" && (
+            <>
+              <ProcessSection />
+            </>
+          )}
+          {section.id === "process" && section.dividerAfter && <div className="divider" />}
 
           {/* ── Experience ───────────────────────────────────────────── */}
           {section.id === "experience" && (
@@ -1310,9 +1349,10 @@ export function EditorialPortfolio({ galleryImages = [] }: { galleryImages?: Gal
               <section id="skills" className="skills-section ed-container">
                 <div className="section-header scroll-fade" style={{ marginBottom: "2.5rem" }}>
                   <p className="section-label">— Skills</p>
-                  <p className="section-big-num">04</p>
+                  <p className="section-big-num">06</p>
                 </div>
-                <div className="skills-grid scroll-fade delay-1">
+                <SkillsHStrip items={skills.items} />
+                <div className="skills-grid scroll-fade delay-1 skills-fallback">
                   {skills.items.map((skill, index) => (
                     <div key={skill.name} className="skill-chip scroll-fade" style={{ transitionDelay: `${index * 70}ms` }}>
                       <span className="skill-name">{skill.name}</span>
@@ -1324,6 +1364,14 @@ export function EditorialPortfolio({ galleryImages = [] }: { galleryImages?: Gal
             </>
           )}
           {section.id === "skills" && section.dividerAfter && <div className="divider" />}
+
+          {/* ── CTA (v2.0) ─────────────────────────────────────────────── */}
+          {section.id === "cta" && (
+            <>
+              <CtaSection email={contact.email} resumeUrl={contact.resumeUrl} />
+            </>
+          )}
+          {section.id === "cta" && section.dividerAfter && <div className="divider" />}
 
           {/* ── Contact ──────────────────────────────────────────────── */}
           {section.id === "contact" && (
@@ -1364,12 +1412,16 @@ export function EditorialPortfolio({ galleryImages = [] }: { galleryImages?: Gal
         </Fragment>
       ))}
 
-      {/* ── Footer ───────────────────────────────────────────────── */}
-      <footer className="ed-footer">
-        <a href="#home" className="footer-logo">{content.footer.logo}</a>
-        <p className="footer-copy">{content.footer.copyright}</p>
-        <p className="footer-copy">{content.footer.credit}</p>
-      </footer>
+      {/* ── Footer (v2.0 rich footer) ──────────────────────────────── */}
+      <RichFooter
+        logo={content.footer.logo}
+        copyright={content.footer.copyright}
+        credit={content.footer.credit}
+        socials={socials.items}
+        email={contact.email}
+        resumeUrl={contact.resumeUrl}
+        nav={NAV_LINKS.filter((link) => visibleSectionIds.has(link.id)).map((link) => ({ id: link.id, label: link.label }))}
+      />
     </main>
   );
 }

@@ -13,10 +13,13 @@ export type RenderableSectionId =
   | "marquee"
   | "about"
   | "work"
+  | "spotlight"
   | "gallery"
   | "services"
+  | "process"
   | "experience"
   | "skills"
+  | "cta"
   | "contact";
 
 /** One entry in the section visibility / ordering editor. */
@@ -59,7 +62,7 @@ export type ExperienceItem = {
 
 export type SocialItem = { label: string; href: string };
 
-export type SkillItem = { name: string; level: string };
+export type SkillItem = { name: string; level: string; group?: string };
 
 export type SiteConfig = {
   hero: HeroConfig;

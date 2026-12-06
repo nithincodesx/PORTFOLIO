@@ -121,7 +121,8 @@ export const EDITOR_SECTIONS: EditorSectionDef[] = [
     id: "projects",
     slug: "projects",
     title: "Projects",
-    description: "The numbered Work list: titles, tags, years, links, and blurbs.",
+    description:
+      "The numbered Work list: titles, tags, years, links, and blurbs. NOTE (v2.0): Projects are code-authoritative — the public site always renders lib/cms/defaults.ts for this section, so edit that file to change the live list.",
     icon: FolderGit2,
     group: "content",
     fields: [
@@ -279,7 +280,8 @@ export const EDITOR_SECTIONS: EditorSectionDef[] = [
     id: "about",
     slug: "about",
     title: "About",
-    description: "The short positioning statement shown in the About section.",
+    description:
+      "The short positioning statement shown in the About section. NOTE (v2.0): About is code-authoritative — the public site always renders lib/cms/defaults.ts for this section, so edit that file to change the live copy.",
     icon: User,
     group: "content",
     fields: [

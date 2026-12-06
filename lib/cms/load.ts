@@ -47,6 +47,17 @@ export function mergeSiteConfig(
     out[key] = mergeValues((base as Record<string, unknown>)[key], patchValue);
   }
   const merged = out as SiteConfig;
+  /* ── v2.0 code-authoritative content ──────────────────────────────────────
+     The stored Firestore document (written 2026-10-20) still carries the old
+     About copy — including a stray "xd" at the end of the body — and predates
+     the v2 project list. About and Projects are therefore owned by the code
+     (DEFAULT_SITE_CONFIG) from v2.0 on: whatever Firestore holds for those
+     two keys is ignored, so the live site can never regress to stale copy.
+     Every other key (theme, music, socials, gallery, sections…) stays
+     CMS-driven exactly as before. To change About/Projects, edit
+     lib/cms/defaults.ts and deploy. */
+  merged.about = base.about;
+  merged.projects = base.projects;
   const known = new Set(merged.sections.map((section) => section.id));
   const missing = DEFAULT_SITE_CONFIG.sections.filter((section) => !known.has(section.id));
   if (missing.length > 0) {

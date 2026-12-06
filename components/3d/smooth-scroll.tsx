@@ -67,7 +67,9 @@ function SmoothAnchors() {
 
 export function SmoothScroll({ children }: { children: ReactNode }) {
   return (
-    <ReactLenis root>
+    /* v2.0 tuning — lower lerp + a touch more duration for a buttery,
+       weighty glide; smoothWheel only (touch stays native for control). */
+    <ReactLenis root options={{ lerp: 0.09, duration: 1.15, smoothWheel: true }}>
       <SmoothAnchors />
       {children}
     </ReactLenis>
