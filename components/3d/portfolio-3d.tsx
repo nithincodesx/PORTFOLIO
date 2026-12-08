@@ -18,7 +18,6 @@ import { AmbientScan } from "@/components/motion/ambient-scan";
 import { MagneticButton } from "@/components/motion/magnetic-button";
 import { ProjectDetail } from "@/components/motion/project-detail";
 import { WordsPreloader } from "@/components/spaceui/words-preloader";
-import { SkillsHStrip } from "@/components/motion/skills-h-strip";
 import {
   CtaSection,
   FaqSection,
@@ -559,7 +558,6 @@ export function EditorialPortfolio({ galleryImages = [] }: { galleryImages?: Gal
            transition: opacity 0.9s var(--ease-expo), transform 0.9s var(--ease-expo), clip-path 0.9s var(--ease-expo), filter 0.9s var(--ease-expo);
          }
          .scroll-fade.visible { opacity: 1; filter: blur(0); transform: translateY(0); clip-path: inset(0 0 0 0); }
-         @media (min-width: 901px) { .skills-hstrip ~ .skills-fallback { display: none; } }
          .project-item.scroll-fade { transition-delay: 0ms; }
          .delay-1 { transition-delay: 100ms; }
         .delay-2 { transition-delay: 200ms; }
@@ -1423,8 +1421,7 @@ export function EditorialPortfolio({ galleryImages = [] }: { galleryImages?: Gal
                   <p className="section-label">— Skills</p>
                   <p className="section-big-num">07</p>
                 </div>
-                <SkillsHStrip items={skills.items} />
-                <div className="skills-grid scroll-fade delay-1 skills-fallback">
+                <div className="skills-grid scroll-fade delay-1">
                   {skills.items.map((skill, index) => (
                     <div key={skill.name} className="skill-chip scroll-fade" style={{ transitionDelay: `${index * 70}ms` }}>
                       <span className="skill-name">{skill.name}</span>

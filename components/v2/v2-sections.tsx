@@ -602,7 +602,7 @@ export function RichFooter({
         <div className="footer-col">
           <p className="footer-col-title">Contact</p>
           <a href={`mailto:${email}`} className="footer-link">{email}</a>
-          <span className="footer-link">Kerala, India · Washington DC, US</span>
+          <span className="footer-link">Kerala, India</span>
           <a href={resumeUrl} target="_blank" rel="noreferrer" className="footer-link">Download CV ↓</a>
           <a href="#home" className="back-to-top" style={{ marginTop: "0.75rem" }}>Back to top ↑</a>
         </div>
