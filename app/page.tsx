@@ -23,14 +23,14 @@ import type { GalleryImage } from "@/components/3d/project-gallery";
  * replaces them.
  */
 const GALLERY_MANIFEST: GalleryImage[] = [
-  { src: "/project-gallery/agentstack.svg", alt: "01 AgentStack" },
-  { src: "/project-gallery/01-coraxis.jpg", alt: "02 Coraxis" },
-  { src: "/project-gallery/theia.svg", alt: "03 Theia" },
-  { src: "/project-gallery/03-verified-hybrid-rag.jpg", alt: "04 Verified Hybrid RAG" },
-  { src: "/project-gallery/02-cloudpulse-ai.jpg", alt: "05 CloudPulse-AI" },
-  { src: "/project-gallery/05-cozy-coffee.jpg", alt: "06 Cozy Coffee" },
-  { src: "/project-gallery/contextkit.svg", alt: "07 ContextKit" },
-  { src: "/project-gallery/04-retrovibe-agile-retrospective.jpg", alt: "08 RetroVibe — AI Agile Retrospective Facilitator" },
+  { src: "/project-gallery/agentstack.svg", alt: "01 AgentStack", title: "AgentStack", url: "https://github.com/nithincodesx/AgentStack" },
+  { src: "/project-gallery/01-coraxis.jpg", alt: "02 Coraxis", title: "Coraxis", url: "https://github.com/nithincodesx/Coraxis" },
+  { src: "/project-gallery/theia.svg", alt: "03 Theia", title: "Theia", url: "https://github.com/nithincodesx/Theia" },
+  { src: "/project-gallery/03-verified-hybrid-rag.jpg", alt: "04 Verified Hybrid RAG", title: "Verified Hybrid RAG", url: "https://github.com/nithincodesx/Verified-Hybrid-Multi-Agent-RAG-System-v1" },
+  { src: "/project-gallery/02-cloudpulse-ai.jpg", alt: "05 CloudPulse-AI", title: "CloudPulse-AI", url: "https://github.com/nithincodesx/CloudPulse-AI" },
+  { src: "/project-gallery/05-cozy-coffee.jpg", alt: "06 Cozy Coffee", title: "Cozy Coffee", url: "https://github.com/nithincodesx/Cozy-Coffee-v1" },
+  { src: "/project-gallery/contextkit.svg", alt: "07 ContextKit", title: "ContextKit", url: "https://contextkit-psi.vercel.app/" },
+  { src: "/project-gallery/04-retrovibe-agile-retrospective.jpg", alt: "08 RetroVibe — AI Agile Retrospective Facilitator", title: "RetroVibe", url: "https://github.com/nithincodesx/AI-Agile-Retrospective-Facilitator" },
 ];
 
 export const metadata: Metadata = {

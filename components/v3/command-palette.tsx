@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useLenis } from "lenis/react";
 import {
   ArrowRight,
   Bot,
@@ -69,6 +70,12 @@ export function CommandPalette({
   const [copied, setCopied] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  /* The palette lives inside the ReactLenis root tree. Lenis hijacks wheel
+     events page-wide (smoothWheel), which starved this list — so while the
+     palette is open we stop Lenis entirely, and the markup also carries
+     data-lenis-prevent so wheel events inside the palette are never
+     captured by Lenis in the first place (belt and braces). */
+  const lenis = useLenis();
 
   const close = () => setOpen(false);
 
@@ -176,7 +183,8 @@ export function CommandPalette({
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  /* Reset + focus when opened; lock body scroll while open */
+  /* Reset + focus when opened; lock body scroll while open and stop Lenis
+     so the mouse wheel scrolls the results list, not the page behind. */
   useEffect(() => {
     if (!open) return;
     setQuery("");
@@ -185,11 +193,13 @@ export function CommandPalette({
     const t = setTimeout(() => inputRef.current?.focus(), 40);
     const prev = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    lenis?.stop();
     return () => {
       clearTimeout(t);
       document.body.style.overflow = prev;
+      lenis?.start();
     };
-  }, [open ]);
+  }, [open, lenis]);
 
   useEffect(() => setActive(0), [query]);
 
@@ -232,6 +242,7 @@ export function CommandPalette({
         {open && (
           <motion.div
             className="cmdk-backdrop"
+            data-lenis-prevent
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -262,7 +273,7 @@ export function CommandPalette({
                 />
                 <span className="cmdk-esc">ESC</span>
               </div>
-              <div className="cmdk-list" ref={listRef} role="listbox">
+              <div className="cmdk-list" ref={listRef} role="listbox" data-lenis-prevent>
                 {filtered.length === 0 && <p className="cmdk-empty">No matches — try “work”, “CV”, or “email”.</p>}
                 {filtered.map((action, i) => (
                   <button
