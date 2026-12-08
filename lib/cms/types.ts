@@ -12,6 +12,7 @@ export type RenderableSectionId =
   | "hero"
   | "marquee"
   | "about"
+  | "highlights"
   | "work"
   | "spotlight"
   | "gallery"
@@ -19,6 +20,7 @@ export type RenderableSectionId =
   | "process"
   | "experience"
   | "skills"
+  | "faq"
   | "contact";
 
 /** One entry in the section visibility / ordering editor. */
@@ -65,7 +67,24 @@ export type SkillItem = { name: string; level: string; group?: string };
 
 export type SiteConfig = {
   hero: HeroConfig;
-  about: { headline: string; body: string };
+  about: {
+    headline: string;
+    body: string;
+    /** v3.0 — small "Now" status card rendered under the About section. */
+    now?: { title: string; lines: string[] };
+  };
+  /** v3.0 — factual highlight cards (after About). */
+  highlights: {
+    label: string;
+    number: string;
+    items: { value: string; title: string; desc: string }[];
+  };
+  /** v3.0 — FAQ accordion (before Contact). */
+  faq: {
+    label: string;
+    number: string;
+    items: { q: string; a: string }[];
+  };
   projects: {
     label: string;
     number: string;

@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import {
+  AnimatePresence,
   animate,
   motion,
   useInView,
@@ -10,6 +11,8 @@ import {
   useTransform,
   type MotionValue,
 } from "framer-motion";
+
+import { Check, Copy, Plus } from "lucide-react";
 
 import { MagneticButton } from "@/components/motion/magnetic-button";
 import { TiltCard } from "@/components/motion/tilt-card";
@@ -118,6 +121,50 @@ const V2_CSS = `
   @media (prefers-reduced-motion: reduce) {
     .stat-cell:hover, .process-card:hover, .footer-link:hover, .back-to-top:hover { transform: none; }
   }
+
+  /* v3.0 — Highlights */
+  @property --hl-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+  .hl-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem; position: relative; z-index: 1; }
+  .hl-card { position: relative; padding: 1.9rem 1.6rem; border-radius: 0.9rem; border: 1px solid transparent; background: linear-gradient(#141414, #141414) padding-box, conic-gradient(from var(--hl-angle), rgba(245,166,35,0.55), rgba(255,255,255,0.08) 30%, rgba(245,166,35,0.12) 55%, rgba(245,166,35,0.55)) border-box; transition: transform 0.35s var(--ease-expo), box-shadow 0.35s ease; }
+  .hl-card:hover { animation: hl-spin 3.5s linear infinite; transform: translateY(-5px); box-shadow: 0 16px 44px rgba(245,166,35,0.13), 0 4px 18px rgba(0,0,0,0.5); }
+  @keyframes hl-spin { to { --hl-angle: 360deg; } }
+  .hl-value { font-family: 'Syne', sans-serif; font-size: clamp(1.9rem, 3.4vw, 2.7rem); font-weight: 800; letter-spacing: -0.03em; color: var(--amber); line-height: 1; margin-bottom: 0.9rem; }
+  .hl-title { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--white); margin-bottom: 0.55rem; }
+  .hl-desc { color: var(--muted); font-size: 0.92rem; line-height: 1.65; }
+
+  /* v3.0 — Now card (About) */
+  .now-card { margin-top: 2.75rem; border: 1px solid var(--border); background: rgba(20,20,20,0.6); padding: 1.6rem 1.9rem; position: relative; z-index: 1; }
+  .now-head { display: flex; align-items: center; gap: 0.6rem; font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--amber); margin-bottom: 1.1rem; }
+  .now-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--amber); box-shadow: 0 0 0 0 rgba(245,166,35,0.5); animation: now-pulse 2.2s ease-out infinite; }
+  @keyframes now-pulse { 0% { box-shadow: 0 0 0 0 rgba(245,166,35,0.45); } 70% { box-shadow: 0 0 0 9px rgba(245,166,35,0); } 100% { box-shadow: 0 0 0 0 rgba(245,166,35,0); } }
+  .now-lines { display: flex; flex-wrap: wrap; gap: 0.6rem 2.2rem; }
+  .now-line { display: inline-flex; align-items: center; gap: 0.55rem; color: var(--white); font-size: 0.95rem; }
+  .now-line::before { content: ""; width: 5px; height: 5px; border-radius: 999px; background: var(--amber); flex: none; }
+
+  /* v3.0 — FAQ accordion */
+  .faq-list { border-top: 1px solid var(--border); position: relative; z-index: 1; }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-q { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; background: none; border: 0; cursor: pointer; text-align: left; padding: 1.5rem 0.25rem; color: var(--white); font-family: 'Syne', sans-serif; font-weight: 700; font-size: clamp(1.05rem, 2vw, 1.35rem); letter-spacing: -0.01em; transition: color 0.3s ease; }
+  .faq-q:hover { color: var(--amber); }
+  .faq-icon { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 1px solid var(--border); border-radius: 999px; color: var(--amber); transition: transform 0.45s var(--ease-expo), border-color 0.3s ease; }
+  .faq-item[data-open="true"] .faq-icon { transform: rotate(45deg); border-color: var(--amber); }
+  .faq-a-wrap { overflow: hidden; }
+  .faq-a { color: var(--muted); font-size: 1rem; line-height: 1.75; max-width: 62ch; padding: 0 0.25rem 1.6rem; }
+
+  /* v3.0 — copy email + footer watermark */
+  .copy-email-btn { display: inline-flex; align-items: center; gap: 0.55rem; cursor: pointer; font-family: 'JetBrains Mono', monospace; }
+  .footer-watermark { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(4rem, 15.5vw, 13rem); line-height: 0.82; letter-spacing: -0.02em; text-align: center; color: transparent; -webkit-text-stroke: 1px rgba(255,255,255,0.09); user-select: none; pointer-events: none; margin-top: 3.5rem; overflow: hidden; }
+  @media (max-width: 900px) {
+    .hl-grid { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 560px) {
+    .hl-grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hl-card:hover { animation: none; }
+    .now-dot { animation: none; }
+    .faq-icon { transition: none; }
+  }
 `;
 
 function V2Styles() {
@@ -166,7 +213,7 @@ function CountUp({ value, suffix = "" }: { value: number; suffix?: string }) {
 }
 
 const STATS: { value: number; suffix?: string; label: string }[] = [
-  { value: 8, label: "Projects shipped" },
+  { value: 9, label: "Projects shipped" },
   { value: 423, label: "Tools indexed — AgentStack" },
   { value: 102, label: "Tests passing — Verified RAG" },
   { value: 7, label: "AI agents built across projects" },
@@ -208,7 +255,7 @@ export function FeaturedSpotlight({ image }: { image?: GalleryImage }) {
       <div className="v2-head">
         <motion.div variants={reveal} initial="hidden" whileInView="in" viewport={{ once: true, margin: "-60px" }}>
           <p className="v2-label">— Featured Project</p>
-          <p className="v2-big-num">02</p>
+          <p className="v2-big-num">03</p>
         </motion.div>
       </div>
       <div className="spot-grid">
@@ -283,7 +330,7 @@ export function ProcessSection() {
           <div className="v2-head" style={{ marginBottom: "2rem" }}>
             <div>
               <p className="v2-label">— How I Build</p>
-              <p className="v2-big-num">04</p>
+              <p className="v2-big-num">05</p>
             </div>
           </div>
           <div className="process-progress" aria-hidden="true">
@@ -297,6 +344,162 @@ export function ProcessSection() {
         </div>
       </div>
     </section>
+  );
+}
+
+/* ── Highlights (v3.0) — factual cards, animated gradient borders ────────── */
+export function HighlightsSection({
+  label,
+  number,
+  items,
+}: {
+  label: string;
+  number: string;
+  items: { value: string; title: string; desc: string }[];
+}) {
+  return (
+    <section id="highlights" className="v2-section ed-container" style={{ overflow: "hidden" }}>
+      <V2Styles />
+      <ParallaxWord text="Proof" top="1.5rem" speed={80} />
+      <div className="v2-head">
+        <motion.div variants={reveal} initial="hidden" whileInView="in" viewport={{ once: true, margin: "-60px" }}>
+          <p className="v2-label">{label}</p>
+          <p className="v2-big-num">{number}</p>
+        </motion.div>
+      </div>
+      <div className="hl-grid">
+        {items.map((item, i) => (
+          <motion.div
+            key={item.title}
+            className="hl-card"
+            variants={reveal}
+            custom={i}
+            initial="hidden"
+            whileInView="in"
+            viewport={{ once: true, margin: "-40px" }}
+          >
+            <p className="hl-value">{item.value}</p>
+            <p className="hl-title">{item.title}</p>
+            <p className="hl-desc">{item.desc}</p>
+          </motion.div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+/* ── Now card (v3.0) — rendered under About ──────────────────────────────── */
+export function NowCard({ title, lines }: { title: string; lines: string[] }) {
+  return (
+    <motion.div
+      className="now-card"
+      variants={reveal}
+      initial="hidden"
+      whileInView="in"
+      viewport={{ once: true, margin: "-40px" }}
+    >
+      <V2Styles />
+      <p className="now-head">
+        <span className="now-dot" aria-hidden="true" />
+        {title}
+      </p>
+      <div className="now-lines">
+        {lines.map((line) => (
+          <span key={line} className="now-line">{line}</span>
+        ))}
+      </div>
+    </motion.div>
+  );
+}
+
+/* ── FAQ (v3.0) — animated accordion ─────────────────────────────────────── */
+export function FaqSection({
+  label,
+  number,
+  items,
+}: {
+  label: string;
+  number: string;
+  items: { q: string; a: string }[];
+}) {
+  const [open, setOpen] = useState<number | null>(0);
+  return (
+    <section id="faq" className="v2-section ed-container" style={{ overflow: "hidden" }}>
+      <V2Styles />
+      <ParallaxWord text="FAQ" top="1.5rem" speed={70} />
+      <div className="v2-head">
+        <motion.div variants={reveal} initial="hidden" whileInView="in" viewport={{ once: true, margin: "-60px" }}>
+          <p className="v2-label">{label}</p>
+          <p className="v2-big-num">{number}</p>
+        </motion.div>
+      </div>
+      <div className="faq-list">
+        {items.map((item, i) => {
+          const isOpen = open === i;
+          return (
+            <div key={item.q} className="faq-item" data-open={isOpen}>
+              <button
+                type="button"
+                className="faq-q"
+                aria-expanded={isOpen}
+                aria-controls={`faq-panel-${i}`}
+                onClick={() => setOpen(isOpen ? null : i)}
+              >
+                <span>{item.q}</span>
+                <span className="faq-icon" aria-hidden="true">
+                  <Plus size={16} />
+                </span>
+              </button>
+              <AnimatePresence initial={false}>
+                {isOpen && (
+                  <motion.div
+                    id={`faq-panel-${i}`}
+                    className="faq-a-wrap"
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                  >
+                    <p className="faq-a">{item.a}</p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+/* ── Copy email button (v3.0) — Uiverse-style, 2s "Copied" state ─────────── */
+export function CopyEmailButton({ email }: { email: string }) {
+  const [copied, setCopied] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const t = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(t);
+  }, [copied]);
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = email;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+    setCopied(true);
+  };
+  return (
+    <button type="button" onClick={copy} className="btn-ghost copy-email-btn" aria-live="polite">
+      {copied ? <Check size={15} aria-hidden="true" /> : <Copy size={15} aria-hidden="true" />}
+      {copied ? "Copied" : "Copy Email"}
+    </button>
   );
 }
 
@@ -340,6 +543,7 @@ export function CtaSection({
         <MagneticButton href={resumeUrl} target="_blank" rel="noreferrer" className="btn-ghost">
           {cvLabel}
         </MagneticButton>
+        <CopyEmailButton email={email} />
       </motion.div>
       {socials.length > 0 && (
         <motion.div className="cta-socials" variants={reveal} custom={5} initial="hidden" whileInView="in" viewport={{ once: true, margin: "-60px" }}>
@@ -405,9 +609,10 @@ export function RichFooter({
       </div>
       <div className="footer-bottom">
         <p className="footer-meta">{copyright}</p>
-        <p className="footer-meta">Built with Next.js · Portfolio v2.0</p>
+        <p className="footer-meta">Built with Next.js · Portfolio v3.0</p>
         <p className="footer-meta">{credit}</p>
       </div>
+      <div className="footer-watermark" aria-hidden="true">NITHIN</div>
     </footer>
   );
 }

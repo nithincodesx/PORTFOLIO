@@ -58,7 +58,7 @@ export function ProjectGallery({
 }) {
   if (images.length === 0) return null;
   return (
-    <section className="pg-section">
+    <section id="gallery" className="pg-section">
       <style>{`
         .pg-section { position: relative; padding: 4rem 0 2rem; }
         .pg-head { text-align: center; margin-bottom: 1rem; }

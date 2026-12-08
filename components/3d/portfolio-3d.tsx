@@ -3,6 +3,7 @@
 import { Fragment, useEffect, useRef, useState, type CSSProperties } from "react";
 import dynamic from "next/dynamic";
 import {
+  AnimatePresence,
   motion,
   useMotionValue,
   useSpring,
@@ -20,11 +21,20 @@ import { WordsPreloader } from "@/components/spaceui/words-preloader";
 import { SkillsHStrip } from "@/components/motion/skills-h-strip";
 import {
   CtaSection,
+  FaqSection,
   FeaturedSpotlight,
+  HighlightsSection,
+  NowCard,
   ProcessSection,
   RichFooter,
   StatsBar,
 } from "@/components/v2/v2-sections";
+
+/* Command palette (v3.0) — lazy, client-only. */
+const CommandPalette = dynamic(
+  () => import("@/components/v3/command-palette").then((m) => m.CommandPalette),
+  { ssr: false }
+);
 
 /* WebGL hero layer — lazy, client-only, never blocks first paint. */
 const HeroWebGL = dynamic(
@@ -54,6 +64,18 @@ const NAV_LINKS: { id: RenderableSectionId; label: string }[] = [
   { id: "skills", label: "Skills" },
   { id: "contact", label: "Contact" },
 ];
+
+/* v3.0 — Work filter categories, derived from each project's existing tags. */
+const PROJECT_FILTERS = ["All", "Agents", "RAG & Voice", "Web & Tools"] as const;
+type ProjectFilter = (typeof PROJECT_FILTERS)[number];
+
+function projectCategories(tags: string[]): ProjectFilter[] {
+  const cats: ProjectFilter[] = [];
+  if (tags.some((t) => ["MCP", "Agent Skills", "Autonomous Agents", "Multi-Agent", "Agents"].includes(t))) cats.push("Agents");
+  if (tags.some((t) => ["Retrieval", "Vector DB", "Voice AI", "Whisper"].includes(t))) cats.push("RAG & Voice");
+  if (tags.some((t) => ["Next.js", "Supabase", "TypeScript", "Analytics", "Workflow", "LLM", "Context Engine"].includes(t))) cats.push("Web & Tools");
+  return cats;
+}
 
 const MATRIX_COLUMNS = [
   "NITHIN 0101 NITHIN 1100",
@@ -95,9 +117,10 @@ export function EditorialPortfolio({ galleryImages = [] }: { galleryImages?: Gal
   /* Editable content + section visibility/order from Firebase (falls back to
      the shipped defaults until/unless the Firestore document loads). */
   const { config } = useSiteConfig();
-  const { hero, about, projects, gallery, services, experience, skills, contact, socials, content, theme } =
+  const { hero, about, highlights, projects, gallery, services, experience, skills, faq, contact, socials, content, theme } =
     config;
   const [openProject, setOpenProject] = useState<string | null>(null);
+  const [projectFilter, setProjectFilter] = useState<ProjectFilter>("All");
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const orderedSections = [...config.sections]
     .sort((a, b) => a.order - b.order)
@@ -679,6 +702,10 @@ export function EditorialPortfolio({ galleryImages = [] }: { galleryImages?: Gal
         }
 
         /* Project rows */
+        .project-filters { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 2.25rem; }
+        .filter-chip { font-family: 'JetBrains Mono', monospace; font-size: 0.66rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 999px; padding: 0.55rem 1.05rem; cursor: pointer; transition: color 0.3s ease, border-color 0.3s ease, background 0.3s ease, transform 0.3s var(--ease-expo); }
+        .filter-chip:hover { color: var(--white); border-color: rgba(245,166,35,0.55); transform: translateY(-2px); }
+        .filter-chip.is-active { color: #0C0C0C; background: var(--amber); border-color: var(--amber); font-weight: 500; }
         .project-list { border-top: 1px solid var(--border); }
          .project-row {
           display: flex;
@@ -1059,6 +1086,14 @@ export function EditorialPortfolio({ galleryImages = [] }: { galleryImages?: Gal
           ))}
          </div>
          <a href="#contact" className="nav-available">Available →</a>
+         <CommandPalette
+           email={contact.email}
+           resumeUrl={contact.resumeUrl}
+           sections={orderedSections.map((entry) => ({
+             id: entry.id === "hero" ? "home" : entry.id,
+             label: entry.label,
+           }))}
+         />
          <button
            type="button"
            className="mobile-menu-toggle"
@@ -1098,7 +1133,7 @@ export function EditorialPortfolio({ galleryImages = [] }: { galleryImages?: Gal
         style={{ scale: heroScale, rotateX: heroRotX, opacity: heroOpacity, transformPerspective: 1100 }}
       >
         <HeroWebGL />
-        <motion.div className="hero-signal" aria-hidden="true" style={{ x: layerFgX, y: layerFgY }}>Live signal / portfolio v2.0</motion.div>
+        <motion.div className="hero-signal" aria-hidden="true" style={{ x: layerFgX, y: layerFgY }}>Live signal / portfolio v3.0</motion.div>
         <AmbientScan className="hero-scan" />
         <motion.div className="matrix-rain" aria-hidden="true" style={{ x: layerBgX, y: layerBgY }}>
           {MATRIX_COLUMNS.map((column, index) => (
@@ -1189,10 +1224,19 @@ export function EditorialPortfolio({ galleryImages = [] }: { galleryImages?: Gal
                   <h2 className="about-headline">{about.headline}</h2>
                   <p className="about-body">{about.body}</p>
                 </div>
+                {about.now && <NowCard title={about.now.title} lines={about.now.lines} />}
               </section>
             </>
           )}
           {section.id === "about" && section.dividerAfter && <div className="divider" />}
+
+          {/* ── Highlights (v3.0) ──────────────────────────────────────── */}
+          {section.id === "highlights" && (
+            <>
+              <HighlightsSection label={highlights.label} number={highlights.number} items={highlights.items} />
+            </>
+          )}
+          {section.id === "highlights" && section.dividerAfter && <div className="divider" />}
 
           {/* ── Work Section ─────────────────────────────────────────── */}
           {section.id === "work" && (
@@ -1213,11 +1257,38 @@ export function EditorialPortfolio({ galleryImages = [] }: { galleryImages?: Gal
           </MagneticButton>
         </div>
 
-        <div className="project-list">
-          {projects.items.map((p, i) => {
+        {/* ── Filter chips (v3.0) ── */}
+        <div className="project-filters" role="group" aria-label="Filter projects">
+          {PROJECT_FILTERS.map((f) => (
+            <button
+              key={f}
+              type="button"
+              className={projectFilter === f ? "filter-chip is-active" : "filter-chip"}
+              aria-pressed={projectFilter === f}
+              onClick={() => setProjectFilter(f)}
+            >
+              {f}
+            </button>
+          ))}
+        </div>
+
+        <motion.div className="project-list" layout>
+          <AnimatePresence initial={false}>
+          {projects.items
+            .map((p, i) => ({ p, i }))
+            .filter(({ p }) => projectFilter === "All" || projectCategories(p.tags).includes(projectFilter))
+            .map(({ p, i }) => {
             const isOpen = openProject === p.num;
             return (
-              <div key={p.num} className={`project-item scroll-fade delay-${(i % 4) + 1}`}>
+              <motion.div
+                key={p.num}
+                className="project-item"
+                layout
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.985 }}
+                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              >
                  <button
                    type="button"
                    className="project-row"
@@ -1246,10 +1317,11 @@ export function EditorialPortfolio({ galleryImages = [] }: { galleryImages?: Gal
                      />
                    </div>
                  </div>
-              </div>
+              </motion.div>
             );
           })}
-        </div>
+          </AnimatePresence>
+        </motion.div>
       </section>
             </>
           )}
@@ -1349,7 +1421,7 @@ export function EditorialPortfolio({ galleryImages = [] }: { galleryImages?: Gal
               <section id="skills" className="skills-section ed-container">
                 <div className="section-header scroll-fade" style={{ marginBottom: "2.5rem" }}>
                   <p className="section-label">— Skills</p>
-                  <p className="section-big-num">06</p>
+                  <p className="section-big-num">07</p>
                 </div>
                 <SkillsHStrip items={skills.items} />
                 <div className="skills-grid scroll-fade delay-1 skills-fallback">
@@ -1364,6 +1436,14 @@ export function EditorialPortfolio({ galleryImages = [] }: { galleryImages?: Gal
             </>
           )}
           {section.id === "skills" && section.dividerAfter && <div className="divider" />}
+
+          {/* ── FAQ (v3.0) ─────────────────────────────────────────────── */}
+          {section.id === "faq" && (
+            <>
+              <FaqSection label={faq.label} number={faq.number} items={faq.items} />
+            </>
+          )}
+          {section.id === "faq" && section.dividerAfter && <div className="divider" />}
 
           {/* ── Contact ──────────────────────────────────────────────── */}
           {section.id === "contact" && (

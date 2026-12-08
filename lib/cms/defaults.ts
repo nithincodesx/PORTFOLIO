@@ -22,11 +22,70 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
   about: {
     headline: "I build useful intelligence.",
     body: "I am an AI engineer focused on turning research ideas into dependable products. My work spans retrieval systems, autonomous workflows, voice interfaces, and the full-stack tooling that makes them useful in the real world.",
+    now: {
+      title: "Now",
+      lines: [
+        "Based in Kerala, India",
+        "Building ContextKit",
+        "Learning Python daily (started Dec 2026)",
+        "Latest ship: Portfolio v3.0",
+      ],
+    },
+  },
+
+  highlights: {
+    label: "— Highlights",
+    number: "01",
+    items: [
+      {
+        value: "100/100",
+        title: "HubSpot Website Grader",
+        desc: "ContextKit's score — verified twice.",
+      },
+      {
+        value: "423",
+        title: "Tools indexed",
+        desc: "AgentStack — the live MCP + Agent Skills directory.",
+      },
+      {
+        value: "102",
+        title: "Tests passing",
+        desc: "Verified Hybrid RAG — hybrid retrieval with claim verification.",
+      },
+      {
+        value: "14/14",
+        title: "Tests passing",
+        desc: "ContextKit — fully client-side browser & context engine.",
+      },
+    ],
+  },
+
+  faq: {
+    label: "— FAQ",
+    number: "08",
+    items: [
+      {
+        q: "What do you build?",
+        a: "LLM applications, RAG systems, autonomous agents, and voice AI — shipped as real, deployed products, from AgentStack (a live MCP + Agent Skills directory) to Theia, an open-source voice assistant.",
+      },
+      {
+        q: "Where are you based?",
+        a: "Kerala, India — and I work remote, so timezone overlap is something we can plan around together.",
+      },
+      {
+        q: "Can I see the code?",
+        a: "Yes — most of my flagship work is public on GitHub (@nithincodesx). ContextKit is a private commercial repo, but it has a live demo you can try right now.",
+      },
+      {
+        q: "How do we start working together?",
+        a: "Email me at codesnithin@gmail.com with what you're building. I reply within a day or two, and we take it from there.",
+      },
+    ],
   },
 
   projects: {
     label: "— Selected Work",
-    number: "01",
+    number: "02",
     allProjectsLabel: "All Projects →",
     allProjectsHref: "https://github.com/nithincodesx",
     items: [
@@ -80,6 +139,14 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
       },
       {
         num: "07",
+        title: "ContextKit",
+        tags: ["Context Engine", "TypeScript", "Next.js"],
+        year: "2026",
+        url: "https://contextkit-psi.vercel.app/",
+        desc: "A browser & context engine for LLM work — Extract (paste or fetch by link), Shrink, run Pipelines, and Pack clean, ready-to-use context. Fully client-side, 14/14 tests, and a 100/100 HubSpot Website Grader score. Live at contextkit-psi.vercel.app.",
+      },
+      {
+        num: "08",
         title: "AI-Agile-Retrospective-Facilitator",
         tags: ["LLM", "Workflow"],
         year: "2025",
@@ -98,7 +165,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
 
   services: {
     label: "— What I Build",
-    number: "03",
+    number: "04",
     items: [
       {
         icon: "mic",
@@ -125,7 +192,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
 
   experience: {
     label: "— Journey",
-    number: "05",
+    number: "06",
     items: [
       {
         period: "2025 — Present",
@@ -243,14 +310,16 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     { id: "hero", label: "Hero", visible: true, order: 0, dividerAfter: true },
     { id: "marquee", label: "Marquee", visible: true, order: 1, dividerAfter: false },
     { id: "about", label: "About", visible: true, order: 2, dividerAfter: true },
-    { id: "work", label: "Work / Projects", visible: true, order: 3, dividerAfter: true },
-    { id: "spotlight", label: "Featured Project", visible: true, order: 4, dividerAfter: true },
-    { id: "gallery", label: "Project Gallery", visible: true, order: 5, dividerAfter: true },
-    { id: "services", label: "Services", visible: true, order: 6, dividerAfter: true },
-    { id: "process", label: "How I Build", visible: true, order: 7, dividerAfter: true },
-    { id: "experience", label: "Experience", visible: true, order: 8, dividerAfter: true },
-    { id: "skills", label: "Skills", visible: true, order: 9, dividerAfter: true },
-    { id: "contact", label: "Contact", visible: true, order: 10, dividerAfter: false },
+    { id: "highlights", label: "Highlights", visible: true, order: 3, dividerAfter: true },
+    { id: "work", label: "Work / Projects", visible: true, order: 4, dividerAfter: true },
+    { id: "spotlight", label: "Featured Project", visible: true, order: 5, dividerAfter: true },
+    { id: "gallery", label: "Project Gallery", visible: true, order: 6, dividerAfter: true },
+    { id: "services", label: "Services", visible: true, order: 7, dividerAfter: true },
+    { id: "process", label: "How I Build", visible: true, order: 8, dividerAfter: true },
+    { id: "experience", label: "Experience", visible: true, order: 9, dividerAfter: true },
+    { id: "skills", label: "Skills", visible: true, order: 10, dividerAfter: true },
+    { id: "faq", label: "FAQ", visible: true, order: 11, dividerAfter: true },
+    { id: "contact", label: "Contact", visible: true, order: 12, dividerAfter: false },
   ],
 };
 

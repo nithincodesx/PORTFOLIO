@@ -4,6 +4,7 @@ import {
   Droplet,
   FileText,
   FolderGit2,
+  HelpCircle,
   History,
   Images,
   LayoutList,
@@ -287,6 +288,62 @@ export const EDITOR_SECTIONS: EditorSectionDef[] = [
     fields: [
       { key: "headline", label: "Headline", type: "text" },
       { key: "body", label: "Body", type: "textarea", rows: 6 },
+      {
+        key: "now",
+        label: "Now card (v3.0)",
+        type: "object",
+        fields: [
+          { key: "title", label: "Title", type: "text", placeholder: "Now" },
+          { key: "lines", label: "Lines", type: "string-list", placeholder: "Building ContextKit" },
+        ],
+      },
+    ],
+  },
+  {
+    id: "highlights",
+    slug: "highlights",
+    title: "Highlights",
+    description: "The v3.0 factual highlight cards shown after About (verified numbers only).",
+    icon: Zap,
+    group: "content",
+    fields: [
+      { key: "label", label: "Section label", type: "text", placeholder: "— Highlights" },
+      { key: "number", label: "Section number", type: "text", placeholder: "01" },
+      {
+        key: "items",
+        label: "Highlight cards",
+        type: "object-list",
+        itemTitleKey: "title",
+        addLabel: "Add highlight",
+        fields: [
+          { key: "value", label: "Value", type: "text", placeholder: "100/100" },
+          { key: "title", label: "Title", type: "text" },
+          { key: "desc", label: "Description", type: "textarea", rows: 2 },
+        ],
+      },
+    ],
+  },
+  {
+    id: "faq",
+    slug: "faq",
+    title: "FAQ",
+    description: "The v3.0 FAQ accordion shown before Contact.",
+    icon: HelpCircle,
+    group: "content",
+    fields: [
+      { key: "label", label: "Section label", type: "text", placeholder: "— FAQ" },
+      { key: "number", label: "Section number", type: "text", placeholder: "08" },
+      {
+        key: "items",
+        label: "Questions",
+        type: "object-list",
+        itemTitleKey: "q",
+        addLabel: "Add question",
+        fields: [
+          { key: "q", label: "Question", type: "text" },
+          { key: "a", label: "Answer", type: "textarea", rows: 3 },
+        ],
+      },
     ],
   },
   {

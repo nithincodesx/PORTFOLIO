@@ -13,9 +13,10 @@ import type { GalleryImage } from "@/components/3d/project-gallery";
  * section pairs each project row with the gallery image at the same index):
  *
  *   01 AgentStack · 02 Coraxis · 03 Theia · 04 Verified Hybrid RAG ·
- *   05 CloudPulse-AI · 06 Cozy Coffee · 07 RetroVibe (LAST)
+ *   05 CloudPulse-AI · 06 Cozy Coffee · 07 ContextKit ·
+ *   08 RetroVibe (LAST)
  *
- * Note: agentstack.svg / theia.svg are SVG wrappers embedding the real JPEG
+ * Note: agentstack.svg / contextkit.svg / theia.svg are SVG wrappers embedding the real JPEG
  * screenshots as base64 (the GitHub connector used for deploys can only push
  * UTF-8 text). Browsers render them identically to the JPEGs; the original
  * .jpg files live in ~/workspace/portfolio-v2/ if a native git push ever
@@ -28,7 +29,8 @@ const GALLERY_MANIFEST: GalleryImage[] = [
   { src: "/project-gallery/03-verified-hybrid-rag.jpg", alt: "04 Verified Hybrid RAG" },
   { src: "/project-gallery/02-cloudpulse-ai.jpg", alt: "05 CloudPulse-AI" },
   { src: "/project-gallery/05-cozy-coffee.jpg", alt: "06 Cozy Coffee" },
-  { src: "/project-gallery/04-retrovibe-agile-retrospective.jpg", alt: "07 RetroVibe — AI Agile Retrospective Facilitator" },
+  { src: "/project-gallery/contextkit.svg", alt: "07 ContextKit" },
+  { src: "/project-gallery/04-retrovibe-agile-retrospective.jpg", alt: "08 RetroVibe — AI Agile Retrospective Facilitator" },
 ];
 
 export const metadata: Metadata = {
