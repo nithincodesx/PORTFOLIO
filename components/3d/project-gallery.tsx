@@ -393,19 +393,19 @@ export function ProjectGallery({
   title?: string;
   hint?: string;
 }) {
-  /* "list" is the server-rendered default; the drum replaces it after
-     hydration only on desktop viewports without reduced-motion. */
+  /* "list" is the server-rendered default; the wheel replaces it after
+     hydration on desktop viewports (≥768px) regardless of motion
+     preference — Windows with animation effects off makes Chromium
+     report prefers-reduced-motion, which previously gated the owner
+     himself into the fallback list in every browser. */
   const [wheel, setWheel] = useState(false);
   useEffect(() => {
     const desktop = window.matchMedia("(min-width: 768px)");
-    const motionSafe = window.matchMedia("(prefers-reduced-motion: no-preference)");
-    const update = () => setWheel(desktop.matches && motionSafe.matches);
+    const update = () => setWheel(desktop.matches);
     update();
     desktop.addEventListener("change", update);
-    motionSafe.addEventListener("change", update);
     return () => {
       desktop.removeEventListener("change", update);
-      motionSafe.removeEventListener("change", update);
     };
   }, []);
 
