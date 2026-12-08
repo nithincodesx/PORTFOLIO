@@ -21,14 +21,19 @@ export type GalleryImage = {
 };
 
 /* ─────────────────────────────────────────────────────────────────────────────
-   Project Gallery v3.1 — "Works Wheel".
+   Project Gallery v3.2 — "Works Wheel".
 
    Concept adapted from crafterui's Works Wheel (shadcn registry, open
-   source): a portfolio index that opens into a vertical 3D drum — the front
-   card sits flat and full-size while its neighbours bow away along an arc
-   into hard perspective. Implemented here with this codebase's own
-   framer-motion patterns: a tall pinned track, page scroll scrubbing the
-   drum's rotation through a spring, plus pointer drag as a secondary driver.
+   source): a portfolio index that RESTS AS A RING OF CARDS AROUND A TITLE
+   and, on the first notch of scroll, BLOWS OPEN into a vertical 3D drum —
+   the front card sits flat and full-size while its neighbours bow away
+   along an arc into hard perspective. Implemented here with this codebase's
+   own framer-motion patterns: a tall pinned track; the first
+   OPEN_END fraction of spring-smoothed scroll progress interpolates every
+   card from its ring transform (rotate(θ) · translateY(−ring radius) ·
+   small scale, around the central gallery title) into its drum transform
+   (rotateX arc · translateZ(radius)), and the remaining scroll turns the
+   drum. Pointer drag remains a secondary driver of drum rotation.
 
    Fallback (nothing is ever hidden behind the effect): the section
    server-renders — and keeps, on mobile (<768px) and under
@@ -37,24 +42,33 @@ export type GalleryImage = {
 ───────────────────────────────────────────────────────────────────────────── */
 
 const STEP_DEG = 16; /* angular spacing between cards on the drum */
-const RADIUS = 720; /* drum radius, px */
+const RADIUS = 340; /* drum radius, px — tuned so the front card stays on-stage
+                        (720px at 1400px perspective magnified it ~2.06×, cropping
+                        it off-screen and hiding the neighbours + caption) */
 const SCROLL_VH_PER_CARD = 72; /* page scroll allotted to each turn */
+const OPEN_END = 0.15; /* first 15% of scroll progress = ring → drum blow-open */
+const RING_RADIUS = 265; /* ring state: distance of cards from stage centre, px */
+const RING_SCALE = 0.32; /* ring state: card scale (drum front card is 1) */
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 const pad = (n: number) => String(n).padStart(2, "0");
 
-/* ── One drum card ─────────────────────────────────────────────────────────── */
+/* ── One wheel card — ring state ⇄ drum state, interpolated per frame ────── */
 function WheelCard({
   image,
   index,
   total,
   rotation,
+  open,
+  spin,
   isFront,
 }: {
   image: GalleryImage;
   index: number;
   total: number;
   rotation: MotionValue<number>;
+  open: MotionValue<number>;
+  spin: MotionValue<number>;
   isFront: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -62,19 +76,44 @@ function WheelCard({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const apply = (v: number) => {
+    const apply = () => {
+      const v = rotation.get();
+      const o = open.get();
       const rel = index - v;
-      const angle = -rel * STEP_DEG;
-      const scale = 1 - Math.min(Math.abs(rel), 2.5) * 0.045;
-      el.style.transform = `rotateX(${angle}deg) translateZ(${RADIUS}px) scale(${scale})`;
       const a = Math.abs(rel);
-      el.style.opacity = a > 3.6 ? "0" : String(1 - Math.min(a, 3) * 0.18);
-      el.style.zIndex = String(total * 10 - Math.round(a * 10));
-      el.style.pointerEvents = a < 0.5 ? "auto" : "none";
+
+      /* Drum components (o = 1) — unchanged from the shipped drum. */
+      const drumAngle = -rel * STEP_DEG;
+      const drumScale = 1 - Math.min(a, 2.5) * 0.045;
+      const drumOpacity = a > 3.6 ? 0 : 1 - Math.min(a, 3) * 0.18;
+      const drumZ = total * 10 - Math.round(a * 10);
+
+      /* Ring components (o = 0): card i sits at angle θi (+ slow idle spin)
+         on a circle around the central title, rotated radially, small. */
+      const theta = (index * (360 / total) + spin.get()) * (1 - o);
+      const ringRadius = RING_RADIUS * (1 - o);
+
+      /* One composed transform that IS the ring at o=0 and the drum at o=1:
+         rotate(θ·(1−o)) → translateY(−ringRadius) → rotateX(drum·o) →
+         translateZ(RADIUS·o) → scale(lerp). */
+      const scale = RING_SCALE + (drumScale - RING_SCALE) * o;
+      el.style.transform =
+        `rotate(${theta}deg) translateY(${-ringRadius}px) ` +
+        `rotateX(${drumAngle * o}deg) translateZ(${RADIUS * o}px) scale(${scale})`;
+      el.style.opacity = String((1 - o) + drumOpacity * o);
+      el.style.zIndex = String(Math.round(20 + index + (drumZ - (20 + index)) * o));
+      el.style.pointerEvents = o > 0.9 && a < 0.5 ? "auto" : "none";
     };
-    apply(rotation.get());
-    return rotation.on("change", apply);
-  }, [rotation, index, total]);
+    apply();
+    const off1 = rotation.on("change", apply);
+    const off2 = open.on("change", apply);
+    const off3 = spin.on("change", apply);
+    return () => {
+      off1();
+      off2();
+      off3();
+    };
+  }, [rotation, open, spin, index, total]);
 
   const name = image.title ?? image.alt;
 
@@ -105,8 +144,18 @@ function WheelCard({
   );
 }
 
-/* ── The drum (desktop, motion-safe only) ──────────────────────────────────── */
-function WorksWheel({ images }: { images: GalleryImage[] }) {
+/* ── The wheel (desktop, motion-safe only): ring → blow-open → drum ───────── */
+function WorksWheel({
+  images,
+  label,
+  title,
+  hint,
+}: {
+  images: GalleryImage[];
+  label: string;
+  title: string;
+  hint: string;
+}) {
   const total = images.length;
   const trackRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -114,7 +163,30 @@ function WorksWheel({ images }: { images: GalleryImage[] }) {
     offset: ["start start", "end end"],
   });
   const smooth = useSpring(scrollYProgress, { stiffness: 90, damping: 26, mass: 0.6 });
-  const progressCards = useTransform(smooth, [0, 1], [0, total - 1]);
+
+  /* Blow-open amount: 0 (ring) → 1 (drum) across the first OPEN_END of the
+     track's scroll. The drum itself only starts turning after that, so the
+     opening reads as its own beat — the reference's "first notch of scroll". */
+  const open = useTransform(smooth, [0, OPEN_END], [0, 1]);
+  const progressCards = useTransform(smooth, [OPEN_END, 1], [0, total - 1]);
+
+  /* Central ring title + guide circle fade/scale away as the wheel opens. */
+  const titleOpacity = useTransform(open, [0, 0.65], [1, 0]);
+  const titleScale = useTransform(open, [0, 1], [1, 0.82]);
+  const drumChromeOpacity = useTransform(open, [0.55, 1], [0, 1]);
+  const [opened, setOpened] = useState(false);
+  useEffect(() => {
+    const update = (o: number) => setOpened(o > 0.9);
+    update(open.get());
+    return open.on("change", update);
+  }, [open ]);
+
+  /* Gentle idle spin for the resting ring (degrees, one turn ≈ 140 s). */
+  const spin = useMotionValue(0);
+  useEffect(() => {
+    const controls = animate(spin, 360, { duration: 140, ease: "linear", repeat: Infinity });
+    return () => controls.stop();
+  }, [spin]);
 
   /* Drag offset, in card units, combined with scroll progress. */
   const drag = useMotionValue(0);
@@ -197,6 +269,23 @@ function WorksWheel({ images }: { images: GalleryImage[] }) {
         onClickCapture={onClickCapture}
       >
         <div className="ww-glow" aria-hidden="true" />
+
+        {/* Ring state — guide circle + central title the cards rest around. */}
+        <motion.div
+          className="ww-ring-guide"
+          style={{ opacity: titleOpacity, width: RING_RADIUS * 2, height: RING_RADIUS * 2 }}
+          aria-hidden="true"
+        />
+        <motion.div
+          className="ww-ring-title"
+          style={{ opacity: titleOpacity, scale: titleScale }}
+          aria-hidden="true"
+        >
+          <p className="ww-ring-label">{label}</p>
+          <p className="ww-ring-name">{title}</p>
+          <p className="ww-ring-hint">{hint}</p>
+        </motion.div>
+
         {images.map((image, i) => (
           <WheelCard
             key={image.src}
@@ -204,12 +293,19 @@ function WorksWheel({ images }: { images: GalleryImage[] }) {
             index={i}
             total={total}
             rotation={rotation}
+            open={open}
+            spin={spin}
             isFront={i === active}
           />
         ))}
 
-        {/* Index rail — every project, click to turn the drum to it. */}
-        <nav className="ww-rail" aria-label="Gallery index">
+        {/* Index rail — every project, click to turn the drum to it.
+            Fades in with the drum; inert while the ring is at rest. */}
+        <motion.nav
+          className="ww-rail"
+          aria-label="Gallery index"
+          style={{ opacity: drumChromeOpacity, pointerEvents: opened ? "auto" : "none" }}
+        >
           {images.map((image, i) => (
             <button
               key={image.src}
@@ -223,10 +319,10 @@ function WorksWheel({ images }: { images: GalleryImage[] }) {
               <span className="ww-rail-name">{image.title ?? image.alt}</span>
             </button>
           ))}
-        </nav>
+        </motion.nav>
 
-        {/* Front project caption */}
-        <div className="ww-caption">
+        {/* Front project caption — fades in with the drum. */}
+        <motion.div className="ww-caption" style={{ opacity: drumChromeOpacity }}>
           <motion.p
             key={active}
             className="ww-caption-title"
@@ -247,7 +343,7 @@ function WorksWheel({ images }: { images: GalleryImage[] }) {
               </>
             )}
           </p>
-        </div>
+        </motion.div>
       </div>
     </div>
   );
@@ -322,6 +418,13 @@ export function ProjectGallery({
         .pg-label { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); }
         .pg-hint { display: flex; justify-content: center; align-items: center; gap: 0.6rem; font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); margin: 0.75rem 0 0; }
 
+        /* Works Wheel — ring state */
+        .ww-ring-guide { position: absolute; left: 50%; top: 50%; translate: -50% -50%; border: 1px dashed rgba(245,166,35,0.22); border-radius: 50%; pointer-events: none; }
+        .ww-ring-title { position: absolute; left: 50%; top: 50%; translate: -50% -50%; width: min(90vw, 640px); text-align: center; z-index: 90; pointer-events: none; }
+        .ww-ring-label { font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
+        .ww-ring-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(2.4rem, 6vw, 4.5rem); letter-spacing: -0.03em; line-height: 0.95; text-transform: uppercase; color: var(--white); }
+        .ww-ring-hint { display: flex; justify-content: center; align-items: center; gap: 0.6rem; font-family: 'JetBrains Mono', monospace; font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--amber); margin-top: 1.1rem; }
+
         /* Works Wheel — drum */
         .ww-track { position: relative; }
         .ww-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; perspective: 1400px; display: flex; align-items: center; justify-content: center; cursor: grab; touch-action: pan-y; }
@@ -343,7 +446,7 @@ export function ProjectGallery({
         .ww-rail-name { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; }
         @media (max-width: 1240px) { .ww-rail-name { display: none; } }
         @media (max-width: 900px) { .ww-rail { display: none; } }
-        .ww-caption { position: absolute; left: 50%; bottom: 3.5vh; transform: translateX(-50%); text-align: center; z-index: 5; pointer-events: none; }
+        .ww-caption { position: absolute; left: 50%; bottom: 3.5vh; transform: translateX(-50%); text-align: center; z-index: 95; pointer-events: none; }
         .ww-caption-title { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(1.35rem, 2.6vw, 2.1rem); letter-spacing: -0.02em; color: var(--white); line-height: 1.1; }
         .ww-caption-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 0.18em; color: var(--muted); margin-top: 0.45rem; text-transform: uppercase; }
         .ww-caption-dot { margin: 0 0.6rem; color: rgba(255,255,255,0.35); }
@@ -367,7 +470,11 @@ export function ProjectGallery({
         <p className="pg-label">{title}</p>
         <p className="pg-hint">{hint}</p>
       </div>
-      {wheel ? <WorksWheel images={images} /> : <GalleryList images={images} />}
+      {wheel ? (
+        <WorksWheel images={images} label={label} title={title} hint={hint} />
+      ) : (
+        <GalleryList images={images} />
+      )}
     </section>
   );
 }
