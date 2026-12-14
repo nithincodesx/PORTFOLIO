@@ -7,7 +7,7 @@ import { DEFAULT_SITE_CONFIG } from "@/lib/cms/defaults";
 import { getSiteConfigServer, mergeSiteConfig } from "@/lib/cms/load";
 import "./globals.css";
 
-const SITE_URL = "https://nithincodesx.vercel.app";
+const SITE_URL = "https://nithinkrishna.vercel.app";
 const SEO_TITLE = "Nithinkrishna TD (Nithinkrishna T D) — AI Engineer | Portfolio";
 const SEO_DESCRIPTION =
   "Portfolio of Nithinkrishna T D (Nithinkrishna TD) — AI engineer from Kerala, India building LLM apps, RAG pipelines, multi-agent systems and voice AI. Creator of AgentStack, Coraxis and Theia.";

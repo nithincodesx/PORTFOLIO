@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const base = "https://nithincodesx.vercel.app";
+  const base = "https://nithinkrishna.vercel.app";
   const lastModified = new Date();
 
   /* Sitemap <loc> values must be absolute URLs — relative paths are ignored
