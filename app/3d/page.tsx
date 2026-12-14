@@ -36,9 +36,9 @@ function readGalleryImages(): GalleryImage[] {
 }
 
 export const metadata: Metadata = {
-  title: "Nithin Krishna | AI Engineer",
+  title: "Nithinkrishna TD (Nithinkrishna T D) — AI Engineer | Portfolio",
   description:
-    "AI Engineer building voice AI, autonomous agents, and reliable RAG systems. Premium editorial portfolio.",
+    "Portfolio of Nithinkrishna T D (Nithinkrishna TD) — AI engineer from Kerala, India building LLM apps, RAG pipelines, multi-agent systems and voice AI. Creator of AgentStack, Coraxis and Theia.",
 };
 
 /* ISR: the page HTML re-renders from Firestore every 60 seconds, so control

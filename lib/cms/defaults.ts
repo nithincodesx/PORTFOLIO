@@ -21,7 +21,7 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
 
   about: {
     headline: "I build useful intelligence.",
-    body: "I am an AI engineer focused on turning research ideas into dependable products. My work spans retrieval systems, autonomous workflows, voice interfaces, and the full-stack tooling that makes them useful in the real world.",
+    body: "I'm Nithinkrishna T D — an AI engineer focused on turning research ideas into dependable products. My work spans retrieval systems, autonomous workflows, voice interfaces, and the full-stack tooling that makes them useful in the real world.",
     now: {
       title: "Now",
       lines: [
@@ -271,8 +271,8 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     ],
     footer: {
       logo: "NK.",
-      copyright: "Nithin Krishna © 2026",
-      credit: "Design & Development by NK",
+      copyright: "© 2026 Nithinkrishna T D",
+      credit: "Design & Development by Nithinkrishna",
     },
   },
 

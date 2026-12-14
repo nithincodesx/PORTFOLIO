@@ -10,5 +10,7 @@ export default function robots(): MetadataRoute.Robots {
         disallow: "/control",
       },
     ],
+    sitemap: "https://nithincodesx.vercel.app/sitemap.xml",
+    host: "https://nithincodesx.vercel.app",
   };
 }

@@ -34,8 +34,9 @@ const GALLERY_MANIFEST: GalleryImage[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Nithin Krishna | AI Engineer",
-  description: "AI Engineer building voice AI, autonomous agents, and reliable RAG systems.",
+  title: "Nithinkrishna TD (Nithinkrishna T D) — AI Engineer | Portfolio",
+  description:
+    "Portfolio of Nithinkrishna T D (Nithinkrishna TD) — AI engineer from Kerala, India building LLM apps, RAG pipelines, multi-agent systems and voice AI. Creator of AgentStack, Coraxis and Theia.",
 };
 
 export const revalidate = 60;
